@@ -1,0 +1,4 @@
+printf("1. Admin Login\n");
+printf("2. Employee Login\n");
+printf("3. Customer Panel\n");
+printf("4. Exit\n");
