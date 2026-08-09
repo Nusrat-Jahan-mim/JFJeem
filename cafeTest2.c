@@ -17,7 +17,7 @@ int main() {
 
     int choice;
 
-    fp=fopen("menuTest2.txt", "r");
+    fp=fopen("menuTest.txt", "r");
     if(fp!=NULL)
     {
         while(fscanf(fp, "%d %s %f",
@@ -54,7 +54,7 @@ int main() {
                 }
                 else
                 {
-                    fp=fopen("menuTest2.txt", "w");
+                    fp=fopen("menuTest.txt", "w");
                     if (fp==NULL)
                     {
                         printf("Error opening menu.\n");
