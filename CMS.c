@@ -1,6 +1,5 @@
 #include <stdio.h>
 #include <string.h>
-#include <conio.h>
 
 struct Food {
     int id;
@@ -28,6 +27,18 @@ int main() {
     FILE *fp;
 
     int choice;
+    fp=fopen("menu.txt", "r");
+    if(fp!=NULL)
+    {
+        while(fscanf(fp, "%d %s %f",
+                     &menu[foodCount].id,
+                     menu[foodCount].name,
+                     &menu[foodCount].price) ==3)
+        {
+            foodCount++;
+        }
+        fclose(fp);
+    }
 
     while (1) {
 
@@ -59,29 +70,36 @@ int main() {
 
             if (subChoice == 1) {
                 fp = fopen("menu.txt", "a");
+                if (fp==NULL)
+                {
+                    printf("Error opening menu.\n");
+                    break;
+                }
 
                 printf("\nEnter Food ID: ");
                 scanf("%d", &menu[foodCount].id);
-                fprintf(fp,"%d",menu[foodCount].id);
 
                 printf("\nEnter Food Name: ");
                 scanf("%s", menu[foodCount].name);
-                fprintf(fp,"%s", menu[foodCount].name);
 
                 printf("\nEnter Food Price: ");
                 scanf("%f", &menu[foodCount].price);
-                fprintf(fp,"%f",menu[foodCount].price);
+
+                fprintf(fp, "%d %s %.2f\n",
+                        menu[foodCount].id,
+                        menu[foodCount].name,
+                        menu[foodCount].price);
 
                 foodCount++;
 
                 printf("\nFood Added Successfully!\n");
 
                 fclose(fp);
-
+                break;
             }
 
-            else if (subChoice == 2) {
-
+            else if (subChoice == 2)
+            {
                 int id, found = 0;
 
                 printf("Enter Food ID to Delete: ");
@@ -101,9 +119,30 @@ int main() {
                     }
                 }
 
-                if (!found) {
+                if (!found)
+                {
                     printf("Food ID Not Found!\n");
                 }
+                else
+                {
+                    fp=fopen("menu.txt", "w");
+                    if (fp==NULL)
+                    {
+                        printf("Error opening menu.\n");
+                    }
+                    else
+                    {
+                        for(int i=0; i< foodCount; i++)
+                        {
+                            fprintf(fp, "%d %s %.2f\n",
+                                    menu[i].id,
+                                    menu[i].name,
+                                    menu[i].price);
+                        }
+                        fclose(fp);
+                    }
+                }
+                break;
             }
 
             else if (subChoice == 3) {
@@ -202,12 +241,9 @@ int main() {
 
         case 3: {
 
-            if (foodCount == 0) {
-                printf("Menu Is Empty!\n");
-                break;
-            }
-
-            fp = fopen("menu.txt","r");
+            if (foodCount!=0)
+            {
+              fp = fopen("menu.txt","r");
 
             printf("\n=========== MENU ===========\n");
             printf("ID\tName\t\tPrice\n");
@@ -215,13 +251,27 @@ int main() {
 
             for (int i = 0; i < foodCount; i++) {
 
-                printf(fp,
+                fscanf(fp, "%d %s %.2f\n",
+                       menu[i].id,
+                       menu[i].name,
+                       menu[i].price);
+
+                printf("%d %s %.2f\n",
                        menu[i].id,
                        menu[i].name,
                        menu[i].price);
             }
 
             break;
+            }
+            else
+            {
+                printf("Menu Is Empty!\n");
+                break;
+            }
+
+
+
         }
 
         case 4: {
